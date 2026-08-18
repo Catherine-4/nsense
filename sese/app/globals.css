@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border dark:border-border-dark;
+  }
+  body {
+    @apply bg-surface dark:bg-surface-dark text-ink dark:text-slate-100 font-body antialiased;
+  }
+  ::selection {
+    @apply bg-primary/20;
+  }
+  :focus-visible {
+    outline: 2px solid #2454ff;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .ledger-divider {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      currentColor 0,
+      currentColor 3px,
+      transparent 3px,
+      transparent 8px
+    );
+    width: 1px;
+    opacity: 0.18;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    height: 6px;
+    width: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply bg-border dark:bg-border-dark rounded-full;
+  }
+}
